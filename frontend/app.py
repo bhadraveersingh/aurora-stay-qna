@@ -122,22 +122,24 @@ if st.button("Submit", type="primary"):
 
                 result = response.json()
 
+                # "\\$" stops Streamlit from reading text between two $ signs as maths
+
                 # -- Answer only --------------------------------
                 if response_type == "Answer only":
 
                     st.subheader("Answer")
-                    st.write(result["answer"])
+                    st.write(result["answer"].replace("$", "\\$"))
 
                 # -- Answer + Relevant Chunks -------------------
                 else:
 
                     st.subheader("Answer")
-                    st.write(result["answer"])
+                    st.write(result["answer"].replace("$", "\\$"))
 
                     st.subheader("Relevant Chunks")
                     for i, chunk in enumerate(result["relevant_chunks"], start=1):
                         with st.expander(f"Chunk {i}"):
-                            st.write(chunk)
+                            st.write(chunk.replace("$", "\\$"))
 
             else:
                 st.error(
